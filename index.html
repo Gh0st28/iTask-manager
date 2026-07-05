@@ -1,0 +1,35 @@
+<DOCTYPE html>
+  <html lang="pt-br">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1" />
+      <title>iTask Manager</title>
+      <link rel="stylesheet" href="style.css" />
+    </head>
+
+    <body>
+      <header>
+        <h1>iTask Manager</h1>
+      </header>
+      <main>
+        <section id="formulario">
+          <h2>Nova tarefa</h2>
+          <input type="text" id="input-titulo" placeholder="Título da tarefa" />
+          <textarea
+            id="input-descricao"
+            placeholder="Descrição da tarefa (opcional)"
+          ></textarea>
+          <button id="btn-adicionar">Adicionar</button>
+        </section>
+
+        <section id="lista-secao">
+          <h2>Minhas tarefas</h2>
+          <ul id="lista-tarefas"></ul>
+        </section>
+      </main>
+
+      <script src="app.js"></script>
+    </body>
+  </html>
+</DOCTYPE>
+
