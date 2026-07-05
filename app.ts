@@ -53,12 +53,20 @@ class Tarefa {
 }
 
 class App {
-private tarefas: Tarefa[] = [];
+  private tarefas: Tarefa[] = [];
 
-  private inputTitulo = document.getElementById("input-titulo") as HTMLInputElement;
-  private inputDescricao = document.getElementById("input-descricao") as HTMLTextAreaElement;
-  private btnAdicionar = document.getElementById("btn-adicionar") as HTMLButtonElement;
-  private listaTarefas = document.getElementById("lista-tarefas") as HTMLUListElement;
+  private inputTitulo = document.getElementById(
+    "input-titulo",
+  ) as HTMLInputElement;
+  private inputDescricao = document.getElementById(
+    "input-descricao",
+  ) as HTMLTextAreaElement;
+  private btnAdicionar = document.getElementById(
+    "btn-adicionar",
+  ) as HTMLButtonElement;
+  private listaTarefas = document.getElementById(
+    "lista-tarefas",
+  ) as HTMLUListElement;
 
   constructor() {
     this.btnAdicionar.addEventListener("click", () => this.adicionarTarefa());
