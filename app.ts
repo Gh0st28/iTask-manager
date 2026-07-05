@@ -11,13 +11,16 @@ class Tarefa {
     this.concluida = false;
   }
 
+  //Criação do <li> para cada tarefa
   renderizar(): HTMLLIElement {
     const li = document.createElement("li");
     li.className = "card-tarefa";
 
+    //Cria um chackbox para cada tarefa
     const checkbox = document.createElement("input");
     checkbox.type = "checkbox";
 
+    //Agrupamento de título, descrição e data
     const info = document.createElement("div");
     info.className = "info";
 
@@ -31,15 +34,19 @@ class Tarefa {
 
     const spanData = document.createElement("span");
     spanData.className = "data";
+    //Formatação da data
     spanData.textContent = this.criadaEm.toLocaleString("pt-BR");
 
+    //Monta o div .info
     info.appendChild(spanTitulo);
     if (this.descricao) info.appendChild(spanDescricao);
     info.appendChild(spanData);
 
+    //Monta o <li>
     li.appendChild(checkbox);
     li.appendChild(info);
 
+    //Adiciona ou remove a classe "concluída"
     checkbox.addEventListener("change", () => {
       if (checkbox.checked) {
         li.classList.add("concluida");
@@ -60,6 +67,7 @@ private tarefas: Tarefa[] = [];
   private btnAdicionar = document.getElementById("btn-adicionar") as HTMLButtonElement;
   private listaTarefas = document.getElementById("lista-tarefas") as HTMLUListElement;
 
+  //Registro inicial do cursor
   constructor() {
     this.btnAdicionar.addEventListener("click", () => this.adicionarTarefa());
   }
@@ -68,6 +76,7 @@ private tarefas: Tarefa[] = [];
     const titulo = this.inputTitulo.value.trim();
     const descricao = this.inputDescricao.value.trim();
 
+    //Aviso sobre a necessidade de título
     if (!titulo) {
       alert("O título da tarefa é obrigatório.");
       return;
@@ -76,6 +85,7 @@ private tarefas: Tarefa[] = [];
     const tarefa = new Tarefa(titulo, descricao);
     this.tarefas.push(tarefa);
 
+    //Renderização da lista
     const elemento = tarefa.renderizar();
     this.listaTarefas.appendChild(elemento);
 
@@ -85,6 +95,7 @@ private tarefas: Tarefa[] = [];
   }
 }
 
+//Aguardo do carregamento do HTML
 document.addEventListener("DOMContentLoaded", () => {
   new App();
 });
